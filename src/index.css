@@ -1,0 +1,200 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #fff0f6;
+    color: #4A3B43;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    overflow-x: clip;
+  }
+
+  /* Custom Romantic Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #fff0f6;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #faa2c1;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #f06595;
+  }
+}
+
+/* Glassmorphism Styles */
+.glass-card {
+  background: rgba(255, 255, 255, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(250, 162, 193, 0.72);
+  box-shadow: 0 0 40px -8px rgba(214, 51, 108, 0.35), 0 12px 36px -10px rgba(214, 51, 108, 0.22), 0 4px 12px -2px rgba(190, 30, 90, 0.12);
+}
+
+.glass-card-dark {
+  background: rgba(45, 20, 30, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.4);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(250, 162, 193, 0.8);
+}
+
+/* Deep Rose Glow Utilities */
+.glow-rose {
+  box-shadow: 0 0 24px rgba(214, 51, 108, 0.45), 0 8px 20px -6px rgba(190, 30, 90, 0.28);
+}
+
+.glow-rose-soft {
+  box-shadow: 0 0 16px rgba(214, 51, 108, 0.26);
+}
+
+@keyframes roseGlowPulse {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(214, 51, 108, 0.4), 0 6px 16px -4px rgba(190, 30, 90, 0.25);
+  }
+
+  50% {
+    box-shadow: 0 0 30px rgba(219, 58, 166, 0.62), 0 8px 24px -4px rgba(214, 51, 108, 0.38);
+  }
+}
+
+.glow-rose-pulse {
+  animation: roseGlowPulse 2.8s infinite ease-in-out;
+}
+
+.text-rose-glow {
+  text-shadow: 0 0 14px rgba(214, 51, 108, 0.45);
+}
+
+/* Candle Flame & Glow Animation (Hardware Accelerated for 60fps) */
+@keyframes flameFlicker {
+
+  0%,
+  100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.95;
+    filter: drop-shadow(0 0 8px rgba(255, 170, 50, 0.85));
+  }
+
+  25% {
+    transform: scale(1.06, 0.96) rotate(1.5deg);
+    opacity: 1;
+    filter: drop-shadow(0 0 11px rgba(255, 190, 60, 0.95));
+  }
+
+  50% {
+    transform: scale(0.96, 1.04) rotate(-2deg);
+    opacity: 0.92;
+    filter: drop-shadow(0 0 7px rgba(255, 160, 40, 0.8));
+  }
+
+  75% {
+    transform: scale(1.03, 0.98) rotate(1deg);
+    opacity: 0.98;
+    filter: drop-shadow(0 0 9px rgba(255, 180, 55, 0.9));
+  }
+}
+
+.candle-flame {
+  animation: flameFlicker 1.8s infinite ease-in-out;
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+}
+
+/* Smoke rising when candle is blown */
+@keyframes smokeRise {
+  0% {
+    opacity: 0.7;
+    transform: translateY(0) scale(0.6);
+  }
+
+  50% {
+    opacity: 0.4;
+    transform: translateY(-24px) scale(1.2) translateX(4px);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(-48px) scale(1.8) translateX(-6px);
+  }
+}
+
+.smoke-puff {
+  animation: smokeRise 1.2s forwards ease-out;
+}
+
+/* Ambient Heart Floating Animation */
+@keyframes floatGentle {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-14px) rotate(4deg);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5s infinite ease-in-out;
+}
+
+/* Text Shimmer Effect */
+@keyframes textGlow {
+
+  0%,
+  100% {
+    text-shadow: 0 0 12px rgba(214, 51, 108, 0.45);
+  }
+
+  50% {
+    text-shadow: 0 0 22px rgba(219, 58, 166, 0.65);
+  }
+}
+
+.text-romantic-glow {
+  animation: textGlow 3s infinite ease-in-out;
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+/* Sembunyikan scrollbar carousel (tetap bisa digeser) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
