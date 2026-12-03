@@ -1,0 +1,12 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# SPA fallback (aman kalau halaman di-refresh)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
